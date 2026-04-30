@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optyk Bielowicz | Profesjonalny Optyk Gdynia</title>
+    <meta name="description" content="Optyk Bielowicz w Gdyni - Badanie wzroku, okulary korekcyjne, soczewki kontaktowe. Profesjonalne doradztwo i szeroki wybór oprawek.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    
+    <!-- Scripts & Styles -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            black: '#242424',
+                            white: '#FFFFFF',
+                            gray: {
+                                50: '#FBFBFB',
+                                100: '#F2F2F2',
+                                200: '#E5E5E5',
+                                300: '#D4D4D4',
+                                400: '#A3A3A3',
+                                500: '#737373',
+                                600: '#525252',
+                                700: '#404040',
+                                800: '#262626',
+                                900: '#171717',
+                            }
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        'brand': '8px',
+                    },
+                    boxShadow: {
+                        'cal': '0 1px 2px 0 rgba(0, 0, 0, 0.05), 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 10px 15px -3px rgba(0, 0, 0, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer base {
+            body {
+                @apply bg-brand-white text-brand-gray-800 font-sans antialiased;
+            }
+            h1, h2, h3, h4, h5 {
+                @apply text-brand-black font-semibold tracking-tight;
+            }
+            .animate-on-scroll {
+                transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+        }
+        @layer components {
+            .btn-primary {
+                @apply bg-brand-black text-brand-white px-5 py-2.5 rounded-brand font-medium hover:bg-brand-gray-800 transition-all shadow-cal inline-flex items-center justify-center gap-2;
+            }
+            .btn-secondary {
+                @apply bg-brand-white border border-brand-gray-200 text-brand-black px-5 py-2.5 rounded-brand font-medium hover:bg-brand-gray-50 transition-all shadow-cal inline-flex items-center justify-center gap-2;
+            }
+            .nav-link {
+                @apply text-brand-gray-600 hover:text-brand-black transition-colors font-medium;
+            }
+            .card {
+                @apply bg-brand-white border border-brand-gray-100 p-6 rounded-brand shadow-cal hover:border-brand-gray-300 transition-all;
+            }
+        }
+        
+        .hero-overlay {
+            background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55));
+        }
+
+        /* Essential for initial visibility per safety rules */
+        .animate-on-scroll {
+            transform: translateY(10px);
+            opacity: 1; /* Not starting at 0 */
+        }
+    </style>
+
+    <noscript>
+        <style>
+            .animate-on-scroll {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        </style>
+    </noscript>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header class="fixed top-0 left-0 w-full bg-brand-white/80 backdrop-blur-md border-b border-brand-gray-100 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="text-xl font-bold tracking-tighter text-brand-black flex items-center gap-2">
+                        <i class="fa-solid fa-glasses"></i>
+                        <span>Optyk Bielowicz</span>
+                    </a>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#o-nas" class="nav-link text-sm">O nas</a>
+                    <a href="#uslugi" class="nav-link text-sm">Usługi</a>
+                    <a href="#okulary" class="nav-link text-sm">Okulary</a>
+                    <a href="#soczewki" class="nav-link text-sm">Soczewki</a>
+                    <a href="#opinie" class="nav-link text-sm">Opinie</a>
+                    <a href="#faq" class="nav-link text-sm">FAQ</a>
+                    <a href="#kontakt" class="nav-link text-sm">Kontakt</a>
+                </nav>
+
+                <!-- Action Button -->
+                <div class="hidden md:flex items-center">
+                    <a href="#kontakt" class="btn-primary text-sm">
+                        Umów wizytę
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="hamburger-btn" class="text-brand-gray-600 hover:text-brand-black p-2 focus:outline-none" aria-label="Menu">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-white border-b border-brand-gray-100">
+            <div class="px-4 py-6 space-y-4 shadow-xl">
+                <a href="#o-nas" class="block nav-link text-lg border-b border-brand-gray-50 pb-2">O nas</a>
+                <a href="#uslugi" class="block nav-link text-lg border-b border-brand-gray-50 pb-2">Usługi</a>
+                <a href="#okulary" class="block nav-link text-lg border-b border-brand-gray-50 pb-2">Okulary</a>
+                <a href="#soczewki" class="block nav-link text-lg border-b border-brand-gray-50 pb-2">Soczewki</a>
+                <a href="#opinie" class="block nav-link text-lg border-b border-brand-gray-50 pb-2">Opinie</a>
+                <a href="#faq" class="block nav-link text-lg border-b border-brand-gray-50 pb-2">FAQ</a>
+                <a href="#kontakt" class="block nav-link text-lg pb-2">Kontakt</a>
+                <div class="pt-4">
+                    <a href="#kontakt" class="btn-primary w-full py-4 text-center">
+                        Umów wizytę
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="mt-16">
+        
+        <!-- Hero Section -->
+        <section id="hero" class="relative h-[85vh] flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <div class="absolute inset-0 hero-overlay z-10"></div>
+                <img src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&q=80&w=2070" 
+                     alt="Salon optyczny w Gdyni" 
+                     class="w-full h-full object-cover">
+            </div>
+
+            <div class="relative z-20 text-center px-4 max-w-4xl animate-on-scroll">
+                <span class="inline-block px-3 py-1 bg-brand-white/10 backdrop-blur-md rounded-full text-brand-white text-xs font-semibold uppercase tracking-widest mb-6 border border-brand-white/20">
+                    Profesjonalna Optyka w Gdyni
+                </span>
+                <h1 class="text-4xl md:text-7xl font-bold text-brand-white mb-6 leading-[1.1]">
+                    Twoje widzenie to nasza profesja
+                </h1>
+                <p class="text-lg md:text-xl text-brand-gray-200 mb-10 max-w-2xl mx-auto font-medium">
+                    Badanie wzroku, stylowe okulary i wygodne soczewki kontaktowe. Wszystko, czego potrzebują Twoje oczy, w samym sercu Gdyni.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#kontakt" class="btn-primary py-4 px-8 text-base">
+                        <i class="fa-regular fa-calendar-check"></i>
+                        Umów wizytę
+                    </a>
+                    <a href="#uslugi" class="btn-secondary bg-brand-white/10 border-brand-white/20 text-brand-white hover:bg-brand-white/20 py-4 px-8 text-base">
+                        Nasze usługi
+                    </a>
+                </div>
+            </div>
+
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 hidden md:block">
+                <a href="#o-nas" class="text-brand-white/60 hover:text-brand-white transition-colors animate-bounce">
+                    <i class="fa-solid fa-chevron-down text-2xl"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- Stats / Trust Indicators -->
+        <section class="py-12 bg-brand-gray-50 border-b border-brand-gray-200">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                    <div>
+                        <div class="text-3xl font-bold text-brand-black mb-1">15+</div>
+                        <div class="text-sm text-brand-gray-500 font-medium">Lat doświadczenia</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-brand-black mb-1">5000+</div>
+                        <div class="text-sm text-brand-gray-500 font-medium">Zadowolonych klientów</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-brand-black mb-1">1000+</div>
+                        <div class="text-sm text-brand-gray-500 font-medium">Modeli oprawek</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-brand-black mb-1">4.9/5</div>
+                        <div class="text-sm text-brand-gray-500 font-medium">Średnia ocen</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- O Nas Section -->
+        <section id="o-nas" class="py-24 bg-brand-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid md:grid-cols-2 gap-16 items-center">
+                    <div class="animate-on-scroll">
+                        <span class="text-brand-gray-400 text-sm font-bold uppercase tracking-widest mb-4 block">Optyk Bielowicz</span>
+                        <h2 class="text-3xl md:text-4xl mb-6">Tradycja i nowoczesność w służbie Twojego wzroku</h2>
+                        <div class="space-y-4 text-brand-gray-600 leading-relaxed">
+                            <p>
+                                Optyk Bielowicz to rodzinny salon optyczny zlokalizowany w Gdyni, gdzie pasja do optyki łączy się z wieloletnim doświadczeniem. Nasz zespół tworzą wykwalifikowani specjaliści, dla których zdrowie Twoich oczu jest absolutnym priorytetem.
+                            </p>
+                            <p>
+                                Od lat dostarczamy mieszkańcom Gdyni kompleksowe rozwiązania z zakresu korekcji wzroku. Stawiamy na indywidualne podejście do każdego klienta, dobierając rozwiązania idealnie dopasowane do trybu życia, pracy oraz estetycznych preferencji.
+                            </p>
+                            <p>
+                                W naszym salonie korzystamy z najnowocześniejszego sprzętu diagnostycznego, co pozwala na precyzyjne badanie wzroku i profesjonalny dobór soczewek oraz oprawek okularowych.
+                            </p>
+                        </div>
+                        <div class="mt-8 flex items-center gap-6">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-full bg-brand-gray-100 flex items-center justify-center text-brand-black">
+                                    <i class="fa-solid fa-certificate"></i>
+                                </div>
+                                <span class="text-sm font-semibold">Certyfikowany salon</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-full bg-brand-gray-100 flex items-center justify-center text-brand-black">
+                                    <i class="fa-solid fa-heart"></i>
+                                </div>
+                                <span class="text-sm font-semibold">Lokalna firma</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative animate-on-scroll">
+                        <div class="aspect-[4/5] rounded-brand overflow-hidden shadow-2xl">
+                            <img src="https://images.unsplash.com/photo-1591130901021-394025066db2?auto=format&fit=crop&q=80&w=2012" 
+                                 alt="Nasz salon" 
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <div class="absolute -bottom-6 -left-6 bg-brand-black text-brand-white p-8 rounded-brand shadow-xl hidden lg:block">
+                            <p class="text-2xl font-bold mb-1">Ponad 15 lat</p>
+                            <p class="text-brand-gray-400 text-sm">Na rynku gdynskim</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Usługi Section -->
+        <section id="uslugi" class="py-24 bg-brand-gray-50 border-y border-brand-gray-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 animate-on-scroll">
+                    <span class="text-brand-gray-400 text-sm font-bold uppercase tracking-widest mb-4 block">Specjalizacje</span>
+                    <h2 class="text-3xl md:text-4xl mb-4">Kompleksowa opieka okulistyczna</h2>
+                    <p class="text-brand-gray-500 max-w-2xl mx-auto">
+                        Oferujemy szeroki wachlarz usług, od badania wzroku po profesjonalny dobór najbardziej zaawansowanych technologicznie soczewek.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Usługa 1 -->
+                    <div class="card animate-on-scroll">
+                        <div class="w-14 h-14 bg-brand-gray-50 border border-brand-gray-100 rounded-brand flex items-center justify-center text-brand-black mb-6 text-2xl">
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                        <h3 class="text-xl mb-3">Badanie wzroku</h3>
+                        <p class="text-brand-gray-600 text-sm leading-relaxed mb-6">
+                            Profesjonalne badania wzroku przeprowadzane przez doświadczonych optometrystów przy użyciu nowoczesnego sprzętu.
+                        </p>
+                        <ul class="space-y-2 text-sm text-brand-gray-500">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-xs"></i> Precyzyjna diagnostyka</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-xs"></i> Komputerowy dobór</li>
+                        </ul>
+                    </div>
+
+                    <!-- Usługa 2 -->
+                    <div class="card animate-on-scroll">
+                        <div class="w-14 h-14 bg-brand-gray-50 border border-brand-gray-100 rounded-brand flex items-center justify-center text-brand-black mb-6 text-2xl">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </div>
+                        <h3 class="text-xl mb-3">Dobór okularów</h3>
+                        <p class="text-brand-gray-600 text-sm leading-relaxed mb-6">
+                            Szeroki wybór oprawek korekcyjnych od znanych projektantów oraz ekonomicznych modeli na każdą kieszeń.
+                        </p>
+                        <ul class="space-y-2 text-sm text-brand-gray-500">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-xs"></i> Stylowe oprawki</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-xs"></i> Indywidualne dopasowanie</li>
+                        </ul>
+                    </div>
+
+                    <!-- Usługa 3 -->
+                    <div class="card animate-on-scroll">
+                        <div class="w-14 h-14 bg-brand-gray-50 border border-brand-gray-100 rounded-brand flex items-center justify-center text-brand-black mb-6 text-2xl">
+                            <i class="fa-solid fa-circle-notch"></i>
+                        </div>
+                        <h3 class="text-xl mb-3">Soczewki kontaktowe</h3>
+                        <p class="text-brand-gray-600 text-sm leading-relaxed mb-6">
+                            Dobór i dopasowanie soczewek kontaktowych sferycznych, torycznych oraz multifokalnych dla komfortu na co dzień.
+                        </p>
+                        <ul class="space-y-2 text-sm text-brand-gray-500">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-xs"></i> Nauka aplikacji</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-xs"></i> Pakiet próbny</li>
+                        </ul>
+                    </div>
+
+                    <!-- Usługa 4 -->
+                    <div class="card animate-on-scroll">
+                        <div class="w-14 h-14 bg-brand-gray-50 border border-brand-gray-100 rounded-brand flex items-center justify-center text-brand-black mb-6 text-2xl">
+                            <i class="fa-solid fa-sun"></i>
+                        </div>
+                        <h3 class="text-xl mb-3">Okulary słoneczne</h3>
+                        <p class="text-brand-gray-600 text-sm leading-relaxed mb-6">
+                            Stylowe okulary przeciwsłoneczne z certyfikowanymi filtrami UV oraz polaryzacją dla pełnej ochrony oczu.
+                        </p>
+                        <ul class="space-y-2 text-sm text-brand-gray-500">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-xs"></i> Filtry UV400</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-xs"></i> Polaryzacja</li>
+                        </ul>
+                    </div>
+
+                    <!-- Usługa 5 -->
+                    <div class="card animate-on-scroll">
+                        <div class="w-14 h-14 bg-brand-gray-50 border border-brand-gray-100 rounded-brand flex items-center justify-center text-brand-black mb-6 text-2xl">
+                            <i class="fa-solid fa-display"></i>
+                        </div>
+                        <h3 class="text-xl mb-3">Okulary komputerowe</h3>
+                        <p class="text-brand-gray-600 text-sm leading-relaxed mb-6">
+                            Okulary z powłoką Blue Control redukującą zmęczenie oczu podczas wielogodzinnej pracy przy ekranach.
+                        </p>
+                        <ul class="space-y-2 text-sm text-brand-gray-500">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-xs"></i> Redukcja niebieskiego światła</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-xs"></i> Antyrefleks</li>
+                        </ul>
+                    </div>
+
+                    <!-- Usługa 6 -->
+                    <div class="card animate-on-scroll">
+                        <div class="w-14 h-14 bg-brand-gray-50 border border-brand-gray-100 rounded-brand flex items-center justify-center text-brand-black mb-6 text-2xl">
+                            <i class="fa-solid fa-comments"></i>
+                        </div>
+                        <h3 class="text-xl mb-3">Konsultacje</h3>
+                        <p class="text-brand-gray-600 text-sm leading-relaxed mb-6">
+                            Profesjonalne doradztwo w zakresie doboru metod korekcji oraz higieny i pielęgnacji narządu wzroku.
+                        </p>
+                        <ul class="space-y-2 text-sm text-brand-gray-500">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-xs"></i> Ekspercka wiedza</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-xs"></i> Bez kontaktu handlowego</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Okulary Gallery Section -->
+        <section id="okulary" class="py-24 bg-brand-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-16 animate-on-scroll">
+                    <div class="max-w-2xl mb-8 md:mb-0">
+                        <span class="text-brand-gray-400 text-sm font-bold uppercase tracking-widest mb-4 block">Kolekcja</span>
+                        <h2 class="text-3xl md:text-4xl">Znajdź swoje idealne oprawki</h2>
+                        <p class="mt-4 text-brand-gray-500">
+                            Od minimalistycznych konstrukcji po ekstrawaganckie wzory – posiadamy kolekcję, która podkreśli Twój charakter.
+                        </p>
+                    </div>
+                    <a href="#kontakt" class="btn-secondary">Zobacz pełną kolekcję</a>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="group cursor-pointer animate-on-scroll">
+                        <div class="aspect-square bg-brand-gray-50 rounded-brand overflow-hidden mb-4 border border-brand-gray-100 flex items-center justify-center relative">
+                            <img src="https://images.unsplash.com/photo-1543512214-318c7553f230?auto=format&fit=crop&q=80&w=600" alt="Okulary 1" class="w-3/4 group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-brand-black/0 group-hover:bg-brand-black/5 transition-colors"></div>
+                        </div>
+                        <h4 class="text-lg mb-1">Classic Noir</h4>
+                        <span class="text-brand-gray-400 text-sm">Oprawki korekcyjne</span>
+                    </div>
+
+                    <div class="group cursor-pointer animate-on-scroll">
+                        <div class="aspect-square bg-brand-gray-50 rounded-brand overflow-hidden mb-4 border border-brand-gray-100 flex items-center justify-center relative">
+                            <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&q=80&w=600" alt="Okulary 2" class="w-3/4 group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-brand-black/0 group-hover:bg-brand-black/5 transition-colors"></div>
+                        </div>
+                        <h4 class="text-lg mb-1">Aviator Gold</h4>
+                        <span class="text-brand-gray-400 text-sm">Okulary przeciwsłoneczne</span>
+                    </div>
+
+                    <div class="group cursor-pointer animate-on-scroll">
+                        <div class="aspect-square bg-brand-gray-50 rounded-brand overflow-hidden mb-4 border border-brand-gray-100 flex items-center justify-center relative">
+                            <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&q=80&w=600" alt="Okulary 3" class="w-3/4 group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-brand-black/0 group-hover:bg-brand-black/5 transition-colors"></div>
+                        </div>
+                        <h4 class="text-lg mb-1">Minimalist Silver</h4>
+                        <span class="text-brand-gray-400 text-sm">Tytanowe oprawki</span>
+                    </div>
+
+                    <div class="group cursor-pointer animate-on-scroll">
+                        <div class="aspect-square bg-brand-gray-50 rounded-brand overflow-hidden mb-4 border border-brand-gray-100 flex items-center justify-center relative">
+                            <img src="https://images.unsplash.com/photo-1582142839970-2b9e04b60f65?auto=format&fit=crop&q=80&w=600" alt="Okulary 4" class="w-3/4 group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-brand-black/0 group-hover:bg-brand-black/5 transition-colors"></div>
+                        </div>
+                        <h4 class="text-lg mb-1">Retro Amber</h4>
+                        <span class="text-brand-gray-400 text-sm">Kolekcja Vintage</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-20 bg-brand-black relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 text-center relative z-10 animate-on-scroll">
+                <h2 class="text-3xl md:text-5xl text-brand-white mb-8">Gotowy na lepszy wzrok?</h2>
+                <p class="text-brand-gray-400 text-lg md:text-xl mb-12 max-w-2xl mx-auto font-light">
+                    Umów się na profesjonalne badanie wzroku już dzisiaj. Jesteśmy dostępni od poniedziałku do soboty.
+                </p>
+                <a href="#kontakt" class="inline-flex items-center gap-3 bg-brand-white text-brand-black px-10 py-5 rounded-brand font-bold hover:bg-brand-gray-100 transition-all shadow-2xl scale-110 hover:scale-115">
+                    <i class="fa-regular fa-calendar-check text-xl"></i>
+                    Umów się teraz
+                </a>
+                <div class="mt-8 text-brand-gray-500 text-sm">
+                    Sojowa 35A/L6, 81-589 Gdynia | +48 123 456 789
+                </div>
+            </div>
+            <!-- Decorative circles -->
+            <div class="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-96 h-96 bg-brand-white/5 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/2 w-96 h-96 bg-brand-white/5 rounded-full blur-3xl"></div>
+        </section>
+
+        <!-- Opinie Section -->
+        <section id="opinie" class="py-24 bg-brand-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 animate-on-scroll">
+                    <span class="text-brand-gray-400 text-sm font-bold uppercase tracking-widest mb-4 block">Zaufanie</span>
+                    <h2 class="text-3xl md:text-4xl mb-4">Co o nas mówią klienci?</h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="card bg-brand-white animate-on-scroll">
+                        <div class="flex text-brand-black mb-4">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-brand-gray-600 mb-6 italic">
+                            "Profesjonalizm w każdym calu. Badanie wzroku przeprowadzone bardzo dokładnie, a wybór oprawek przeszedł moje najśmielsze oczekiwania. Polecam każdemu w Gdyni!"
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-brand-gray-200"></div>
+                            <div>
+                                <h4 class="text-sm font-bold">Marek Wiśniewski</h4>
+                                <span class="text-xs text-brand-gray-400">Klient od 3 lat</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card bg-brand-white animate-on-scroll">
+                        <div class="flex text-brand-black mb-4">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-brand-gray-600 mb-6 italic">
+                            "Doskonała obsługa i bardzo konkurencyjne ceny. Panie pracujące w salonie mają niesamowite oko do dobierania oprawek do twarzy. Dziękuję!"
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-brand-gray-200"></div>
+                            <div>
+                                <h4 class="text-sm font-bold">Anna Kowalska</h4>
+                                <span class="text-xs text-brand-gray-400">Klientka od roku</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card bg-brand-white animate-on-scroll">
+                        <div class="flex text-brand-black mb-4">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-brand-gray-600 mb-6 italic">
+                            "Pierwszy raz dobierałem soczewki kontaktowe. Wszystko zostało mi cierpliwie wytłumaczone, przeszedłem naukę zakładania. Bardzo komfortowe doświadczenie."
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-brand-gray-200"></div>
+                            <div>
+                                <h4 class="text-sm font-bold">Piotr Nowak</h4>
+                                <span class="text-xs text-brand-gray-400">Nowy klient</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="py-24 bg-brand-white">
+            <div class="max-w-4xl mx-auto px-4">
+                <div class="text-center mb-16 animate-on-scroll">
+                    <span class="text-brand-gray-400 text-sm font-bold uppercase tracking-widest mb-4 block">Pytania</span>
+                    <h2 class="text-3xl md:text-4xl mb-4">Najczęściej zadawane pytania</h2>
+                </div>
+
+                <div class="space-y-4 animate-on-scroll">
+                    <div class="border border-brand-gray-100 rounded-brand overflow-hidden">
+                        <button class="w-full flex justify-between items-center p-6 bg-brand-gray-50 text-left hover:bg-brand-gray-100 transition-colors" onclick="toggleFaq(this)">
+                            <span class="font-semibold">Czy muszę się umawiać na badanie wzroku?</span>
+                            <i class="fa-solid fa-chevron-down text-brand-gray-400 transition-transform"></i>
+                        </button>
+                        <div class="p-6 text-brand-gray-600 text-sm hidden">
+                            Zalecamy wcześniejszą rezerwację terminu, aby uniknąć oczekiwania. Można to zrobić telefonicznie, mailowo lub osobiście w naszym salonie.
+                        </div>
+                    </div>
+
+                    <div class="border border-brand-gray-100 rounded-brand overflow-hidden">
+                        <button class="w-full flex justify-between items-center p-6 bg-brand-gray-50 text-left hover:bg-brand-gray-100 transition-colors" onclick="toggleFaq(this)">
+                            <span class="font-semibold">Jak długo trwa oczekiwanie na gotowe okulary?</span>
+                            <i class="fa-solid fa-chevron-down text-brand-gray-400 transition-transform"></i>
+                        </button>
+                        <div class="p-6 text-brand-gray-600 text-sm hidden">
+                            Standardowo czas realizacji wynosi od 3 do 7 dni roboczych. Przy bardziej skomplikowanych szkłach (progresywnych lub recepturowych) czas ten może się wydłużyć do 14 dni.
+                        </div>
+                    </div>
+
+                    <div class="border border-brand-gray-100 rounded-brand overflow-hidden">
+                        <button class="w-full flex justify-between items-center p-6 bg-brand-gray-50 text-left hover:bg-brand-gray-100 transition-colors" onclick="toggleFaq(this)">
+                            <span class="font-semibold">Czy badanie wzroku jest płatne?</span>
+                            <i class="fa-solid fa-chevron-down text-brand-gray-400 transition-transform"></i>
+                        </button>
+                        <div class="p-6 text-brand-gray-600 text-sm hidden">
+                            Badanie wzroku jest bezpłatne przy zakupie kompletnych okularów w naszym salonie. W przypadku samego badania bez zakupu, obowiązuje opłata według aktualnego cennika.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kontakt Section -->
+        <section id="kontakt" class="py-24 bg-brand-gray-50 border-t border-brand-gray-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-16">
+                    <div class="animate-on-scroll">
+                        <span class="text-brand-gray-400 text-sm font-bold uppercase tracking-widest mb-4 block">Kontakt</span>
+                        <h2 class="text-3xl md:text-4xl mb-8">Zadbaj o swój wzrok już teraz</h2>
+                        
+                        <div class="space-y-8 mb-12">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-brand bg-brand-black text-brand-white flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold mb-1">Adres</h4>
+                                    <p class="text-brand-gray-500 text-sm">Sojowa 35A/L6, 81-589 Gdynia, Polska</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-brand bg-brand-black text-brand-white flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold mb-1">Telefon</h4>
+                                    <p class="text-brand-gray-500 text-sm">+48 123 456 789</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-brand bg-brand-black text-brand-white flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold mb-1">Email</h4>
+                                    <p class="text-brand-gray-500 text-sm">optykkasia@wp.pl</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-brand bg-brand-black text-brand-white flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-clock"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold mb-1">Godziny otwarcia</h4>
+                                    <p class="text-brand-gray-500 text-sm">Pn - Pt: 10:00 - 18:00</p>
+                                    <p class="text-brand-gray-500 text-sm">Sob: 10:00 - 14:00</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rounded-brand overflow-hidden h-64 shadow-cal">
+                            <!-- Placeholder for Google Maps -->
+                            <div class="w-full h-full bg-brand-gray-200 flex items-center justify-center">
+                                <span class="text-brand-gray-400 font-medium">Interaktywna mapa Gdyni</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-brand-white p-8 md:p-12 rounded-brand shadow-2xl border border-brand-gray-100 animate-on-scroll">
+                        <h3 class="text-2xl mb-8">Napisz do nas</h3>
+                        <form id="contact-form" class="space-y-6">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-semibold mb-2 text-brand-gray-700">Imię i nazwisko</label>
+                                    <input type="text" class="w-full px-4 py-3 bg-brand-gray-50 border border-brand-gray-200 rounded-brand focus:ring-2 focus:ring-brand-black/5 focus:border-brand-black outline-none transition-all placeholder:text-brand-gray-400" placeholder="Twoje imię">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold mb-2 text-brand-gray-700">Numer telefonu</label>
+                                    <input type="tel" class="w-full px-4 py-3 bg-brand-gray-50 border border-brand-gray-200 rounded-brand focus:ring-2 focus:ring-brand-black/5 focus:border-brand-black outline-none transition-all placeholder:text-brand-gray-400" placeholder="+48 000 000 000">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2 text-brand-gray-700">Adres email</label>
+                                <input type="email" class="w-full px-4 py-3 bg-brand-gray-50 border border-brand-gray-200 rounded-brand focus:ring-2 focus:ring-brand-black/5 focus:border-brand-black outline-none transition-all placeholder:text-brand-gray-400" placeholder="twoj@email.pl">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2 text-brand-gray-700">Rodzaj wizyty</label>
+                                <select class="w-full px-4 py-3 bg-brand-gray-50 border border-brand-gray-200 rounded-brand focus:ring-2 focus:ring-brand-black/5 focus:border-brand-black outline-none transition-all text-brand-gray-700">
+                                    <option>Badanie wzroku</option>
+                                    <option>Dobór okularów</option>
+                                    <option>Dobór soczewek</option>
+                                    <option>Naprawa okularów</option>
+                                    <option>Inne</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2 text-brand-gray-700">Wiadomość (opcjonalnie)</label>
+                                <textarea rows="4" class="w-full px-4 py-3 bg-brand-gray-50 border border-brand-gray-200 rounded-brand focus:ring-2 focus:ring-brand-black/5 focus:border-brand-black outline-none transition-all placeholder:text-brand-gray-400" placeholder="Jak możemy Ci pomóc?"></textarea>
+                            </div>
+                            <div class="flex items-center gap-3 py-2">
+                                <input type="checkbox" id="privacy" class="w-4 h-4 rounded-sm border-brand-gray-300 focus:ring-brand-black">
+                                <label for="privacy" class="text-xs text-brand-gray-500 leading-tight">Wyrażam zgodę na przetwarzanie danych osobowych w celu kontaktu serwisowego.</label>
+                            </div>
+                            <button type="submit" class="w-full btn-primary py-4 text-lg">
+                                Wyślij zapytanie
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-white border-t border-brand-gray-100 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12 mb-16">
+                <!-- Branding -->
+                <div class="col-span-1 md:col-span-2">
+                    <a href="#" class="text-2xl font-bold tracking-tighter text-brand-black flex items-center gap-2 mb-6">
+                        <i class="fa-solid fa-glasses"></i>
+                        <span>Optyk Bielowicz</span>
+                    </a>
+                    <p class="text-brand-gray-500 max-w-sm text-sm leading-relaxed mb-8">
+                        Twój lokalny partner w trosce o zdrowy wzrok. Oferujemy najwyższą jakość usług optycznych oraz selekcję stylowych oprawek od najlepszych producentów.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-brand-gray-100 flex items-center justify-center text-brand-black hover:bg-brand-black hover:text-brand-white transition-all">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-brand-gray-100 flex items-center justify-center text-brand-black hover:bg-brand-black hover:text-brand-white transition-all">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <div>
+                    <h4 class="font-bold mb-6 text-sm uppercase tracking-wider">Nawigacja</h4>
+                    <ul class="space-y-4 text-sm">
+                        <li><a href="#o-nas" class="text-brand-gray-500 hover:text-brand-black transition-colors">O nas</a></li>
+                        <li><a href="#uslugi" class="text-brand-gray-500 hover:text-brand-black transition-colors">Usługi</a></li>
+                        <li><a href="#okulary" class="text-brand-gray-500 hover:text-brand-black transition-colors">Kolekcja okularów</a></li>
+                        <li><a href="#opinie" class="text-brand-gray-500 hover:text-brand-black transition-colors">Opinie klientów</a></li>
+                        <li><a href="#faq" class="text-brand-gray-500 hover:text-brand-black transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Legal -->
+                <div>
+                    <h4 class="font-bold mb-6 text-sm uppercase tracking-wider">Informacje</h4>
+                    <ul class="space-y-4 text-sm">
+                        <li><a href="#kontakt" class="text-brand-gray-500 hover:text-brand-black transition-colors">Kontakt</a></li>
+                        <li><a href="#" class="text-brand-gray-500 hover:text-brand-black transition-colors">Polityka prywatności</a></li>
+                        <li><a href="#" class="text-brand-gray-500 hover:text-brand-black transition-colors">Regulamin serwisu</a></li>
+                        <li><a href="#" class="text-brand-gray-500 hover:text-brand-black transition-colors">Cookies</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-brand-gray-100 flex flex-col md:flex-row justify-between items-center gap-6 text-xs text-brand-gray-400">
+                <p>&copy; 2026 Optyk Bielowicz. Wszystkie prawa zastrzeżone.</p>
+                <p>Projekt i realizacja: Marka Osobista</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Mobile Menu Toggle
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        hamburgerBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when link is clicked
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // FAQ Toggle
+        function toggleFaq(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('i');
+            
+            // Close others if needed (optional)
+            // const all = document.querySelectorAll('#faq .p-6');
+            // all.forEach(a => a.classList.add('hidden'));
+
+            content.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        // Animation on scroll using IntersectionObserver
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Initial setup for animated elements
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            el.style.opacity = '0.3'; // Reduced but visible for safety rule
+            el.style.transform = 'translateY(20px)';
+            observer.observe(el);
+        });
+
+        // Smooth Scroll Enhancement
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
